@@ -1,0 +1,468 @@
+{
+	"info": {
+		"name": "MiniBank API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	],
+	"item": [
+		{
+			"name": "Exchange Rates",
+			"item": [
+				{
+					"name": "GET Exchange Rates",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/exchange-rates",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "exchange-rates"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "Create Account - EUR CHECKING",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ownerName\": \"Alice Popescu\",\n  \"iban\": \"DE89370400440532013000\",\n  \"currency\": \"EUR\",\n  \"accountType\": \"CHECKING\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Create Account - GBP SAVINGS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ownerName\": \"Bob Smith\",\n  \"iban\": \"GB29NWBK60161331926819\",\n  \"currency\": \"GBP\",\n  \"accountType\": \"SAVINGS\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Create Account - RON CHECKING",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ownerName\": \"Charlie Ionescu\",\n  \"iban\": \"FR7630006000011234567890189\",\n  \"currency\": \"RON\",\n  \"accountType\": \"CHECKING\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Create Account - Duplicate IBAN (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ownerName\": \"Duplicate Test\",\n  \"iban\": \"DE89370400440532013000\",\n  \"currency\": \"EUR\",\n  \"accountType\": \"CHECKING\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Create Account - Invalid IBAN (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ownerName\": \"Invalid Test\",\n  \"iban\": \"INVALID123\",\n  \"currency\": \"EUR\",\n  \"accountType\": \"CHECKING\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Get Account by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "2"]
+						}
+					}
+				},
+				{
+					"name": "Get Account - Not Found (404)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/999",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "999"]
+						}
+					}
+				},
+				{
+					"name": "List All Accounts",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts"],
+							"query": [
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bank Account (ID 1)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Transfers",
+			"item": [
+				{
+					"name": "Fund EUR from Bank (DEPOSIT)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"RO49AAAA1B31007593840000\",\n  \"targetIban\": \"DE89370400440532013000\",\n  \"amount\": 1000.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Fund GBP from Bank (DEPOSIT, cross-currency)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"RO49AAAA1B31007593840000\",\n  \"targetIban\": \"GB29NWBK60161331926819\",\n  \"amount\": 500.00\n}"
+						}
+					}
+				},
+				{
+					"name": "User-to-User Transfer (EUR -> GBP)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"DE89370400440532013000\",\n  \"targetIban\": \"GB29NWBK60161331926819\",\n  \"amount\": 100.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Withdrawal to Bank (User -> Bank)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"DE89370400440532013000\",\n  \"targetIban\": \"RO49AAAA1B31007593840000\",\n  \"amount\": 10.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Transfer with Idempotency Key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"RO49AAAA1B31007593840000\",\n  \"targetIban\": \"DE89370400440532013000\",\n  \"amount\": 50.00,\n  \"idempotencyKey\": \"txn-abc-001\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Idempotency Replay (same key)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"RO49AAAA1B31007593840000\",\n  \"targetIban\": \"DE89370400440532013000\",\n  \"amount\": 50.00,\n  \"idempotencyKey\": \"txn-abc-001\"\n}"
+						}
+					}
+				},
+				{
+					"name": "Insufficient Funds (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"DE89370400440532013000\",\n  \"targetIban\": \"GB29NWBK60161331926819\",\n  \"amount\": 999999.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Same Source and Target (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"DE89370400440532013000\",\n  \"targetIban\": \"DE89370400440532013000\",\n  \"amount\": 10.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Non-SEPA Country (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceIban\": \"SA0380000000608010167519\",\n  \"targetIban\": \"DE89370400440532013000\",\n  \"amount\": 10.00\n}"
+						}
+					}
+				},
+				{
+					"name": "Get Transfer by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers", "1"]
+						}
+					}
+				},
+				{
+					"name": "List All Transfers",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"],
+							"query": [
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "List Transfers by IBAN",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers?iban=DE89370400440532013000",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"],
+							"query": [
+								{ "key": "iban", "value": "DE89370400440532013000" }
+							]
+						}
+					}
+				},
+				{
+					"name": "List Transfers by Date Range",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers?fromDate=2026-01-01T00:00:00Z&toDate=2026-12-31T23:59:59Z",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "transfers"],
+							"query": [
+								{ "key": "fromDate", "value": "2026-01-01T00:00:00Z" },
+								{ "key": "toDate", "value": "2026-12-31T23:59:59Z" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Get EUR Account Transactions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/2/transactions?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "2", "transactions"],
+							"query": [
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get GBP Account Transactions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/3/transactions?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "3", "transactions"],
+							"query": [
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Bank Account Transactions (should be empty)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/1/transactions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "1", "transactions"]
+						}
+					}
+				},
+				{
+					"name": "Transactions - Account Not Found (404)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/999/transactions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "accounts", "999", "transactions"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Actuator Health",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "health"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
